@@ -56,6 +56,12 @@ Nếu muốn chạy toàn bộ bằng Docker Compose, dùng:
 docker compose up --build
 ```
 
+Nếu Docker build gặp lỗi dependency tree trong frontend, thử mở terminal vào thư mục `frontend` và chạy:
+
+```bash
+npm install --legacy-peer-deps
+```
+
 Sau khi chạy xong:
 
 - Backend sẵn sàng tại `http://localhost:3000`

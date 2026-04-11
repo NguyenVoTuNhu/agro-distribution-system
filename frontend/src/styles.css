@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #f5f7fb;
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.btn-success {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-1px);
+}
+
+.alert {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1050;
+}
+
+table th,
+table td {
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 0;
+  }
+}
