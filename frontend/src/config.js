@@ -1,9 +1,10 @@
-export const API_BASE_URL = 'http://localhost:3000/api';
+const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000';
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  `${backendUrl.replace(/\/$/, '')}/api`;
 
 export const routes = {
-  home: '#/',
   login: '#/login',
   products: '#/products',
-  orders: '#/orders',
-  inventory: '#/inventory',
+  productDetail: (id) => `#/products/${id}`,
 };

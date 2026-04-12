@@ -33,27 +33,84 @@ agro-distribution-system/
    cd ../frontend
    npm install
    ```
-4. Thiết lập file môi trường:
-   - Sửa các biến trong file `.env` ở thư mục gốc nếu cần
-   - Backend hiện tại dùng MySQL qua `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
-5. Chạy dự án:
-   - Khởi động backend:
-     ```bash
-     cd backend
-     npm run dev
-     ```
-   - Khởi động frontend:
-     ```bash
-     cd frontend
-     npm run dev
-     ```
+
+## Chạy dự án
+
+1. Mở terminal 1, chuyển vào thư mục backend và chạy:
+   ```bash
+   cd backend
+   npm run dev
+   ```
+   - Backend mặc định chạy tại `http://localhost:3000`
+
+2. Mở terminal 2, chuyển vào thư mục frontend và chạy:
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+   - Frontend mặc định chạy tại `http://localhost:5173`
+
+3. Nếu muốn dùng file môi trường, tạo hoặc cập nhật file `.env` ở thư mục gốc với các biến:
+   - `DB_HOST` (mặc định `localhost`)
+   - `DB_USER` (mặc định `root`)
+   - `DB_PASSWORD`
+   - `DB_NAME` (mặc định `app_db`)
+   - `DB_PORT` (mặc định `3306`)
+
+4. Truy cập giao diện người dùng tại `http://localhost:5173` và gọi API backend tại `http://localhost:3000`
 
 ## Chạy bằng Docker Compose
 
-Nếu muốn chạy toàn bộ bằng Docker Compose, dùng:
+Docker Compose hiện khởi động backend, frontend và MySQL container.
 
-```bash
+1. Mở terminal tại thư mục gốc `agro-distribution-system`
+2. Khởi động Docker Compose:
+   ```bash
 docker compose up --build
+```
+
+3. Truy cập sau khi mọi container đã sẵn sàng:
+   - Frontend: `http://localhost:5173`
+   - Backend API: `http://localhost:3000/api`
+   - phpMyAdmin: `http://localhost:8081`
+
+4. MySQL container dùng cấu hình:
+   - Host trong Docker: `db`
+   - Port trên host: `3307`
+   - Database: `agro_db`
+   - User: `root`
+   - Password: `example`
+
+> Lưu ý: MySQL không phải dịch vụ HTTP, vì vậy bạn không thể mở `http://localhost:3307` trong trình duyệt. Dùng phpMyAdmin tại `http://localhost:8081` hoặc công cụ quản lý DB như DBeaver/MySQL Workbench.
+
+### Nếu bạn muốn dùng XAMPP/WAMP thay vì MySQL container
+
+- Không cần service `db` trong Docker Compose.
+- Nếu bạn chạy backend trên máy Windows (native), dùng `DB_HOST=localhost` và `DB_PORT=3306` trong file `.env`.
+- Nếu bạn chạy backend trong Docker nhưng MySQL chạy trên host Windows, dùng `DB_HOST=host.docker.internal` trong file `.env`.
+
+Ví dụ `.env` khi dùng XAMPP/WAMP và backend native:
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=example
+DB_NAME=agro_db
+DB_PORT=3306
+NODE_ENV=development
+```
+
+Ví dụ `.env` khi dùng XAMPP/WAMP và backend Docker:
+
+```env
+PORT=3000
+DB_HOST=host.docker.internal
+DB_USER=root
+DB_PASSWORD=example
+DB_NAME=agro_db
+DB_PORT=3306
+NODE_ENV=development
 ```
 
 Nếu Docker build gặp lỗi dependency tree trong frontend, thử mở terminal vào thư mục `frontend` và chạy:

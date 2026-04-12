@@ -2,28 +2,51 @@ services:
   backend:
     build: ./backend
     ports:
-      - '3000:3000'
+      - "3000:3000"
     env_file:
       - .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=example
+      - DB_NAME=agro_db
     depends_on:
       - db
+    restart: always
 
   frontend:
     build: ./frontend
     ports:
-      - '5173:5173'
+      - "5173:5173"
     environment:
-      - VITE_API_BASE_URL=http://localhost:3000/api
+      - VITE_API_BASE_URL=/api
+      - VITE_BACKEND_URL=http://backend:3000
+    depends_on:
+      - backend
+    restart: always
 
   db:
     image: mysql:8.0
+    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: example
       MYSQL_DATABASE: agro_db
     ports:
-      - '3306:3306'
+      - "3307:3306"
     volumes:
       - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
 
 volumes:
   db_data: {}

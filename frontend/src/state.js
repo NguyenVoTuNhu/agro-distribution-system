@@ -1,55 +1,64 @@
+// state.js
+
 const state = {
   user: null,
-  cart: [],
   products: [],
-  orders: [],
-  inventory: [],
 };
 
 export default state;
 
-export function loadUserFromStorage() {
-  const saved = localStorage.getItem('agro_user');
-  if (saved) {
-    state.user = JSON.parse(saved);
+const AUTH_USER_KEY = 'agro_auth_user';
+const AUTH_TOKEN_KEY = 'agro_auth_token';
+
+/* ================== USER ================== */
+
+export function loadAuthFromStorage() {
+  try {
+    const userJson = localStorage.getItem(AUTH_USER_KEY);
+    const token = localStorage.getItem(AUTH_TOKEN_KEY);
+
+    if (userJson && token) {
+      state.user = JSON.parse(userJson);
+      console.log('👤 Loaded user from storage:', state.user);
+    }
+  } catch (err) {
+    console.error('❌ loadAuthFromStorage error:', err);
+    clearAuth();
   }
 }
 
-export function saveUserToStorage(user) {
+export function saveAuth(user, token) {
   state.user = user;
-  localStorage.setItem('agro_user', JSON.stringify(user));
+
+  localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+
+  console.log('💾 Saved auth');
 }
 
-export function clearUser() {
+export function clearAuth() {
   state.user = null;
-  localStorage.removeItem('agro_user');
+
+  localStorage.removeItem(AUTH_USER_KEY);
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+
+  console.log('🧹 Cleared auth');
 }
 
-export function addToCart(product) {
-  const existing = state.cart.find((item) => item.id === product.id);
-  if (existing) {
-    existing.quantity += 1;
-    return;
-  }
-  state.cart.push({ ...product, quantity: 1 });
+export function getAuthToken() {
+  return localStorage.getItem(AUTH_TOKEN_KEY);
 }
 
-export function removeFromCart(productId) {
-  state.cart = state.cart.filter((item) => item.id !== productId);
-}
-
-export function clearCart() {
-  state.cart = [];
-}
+/* ================== PRODUCTS ================== */
 
 export function setProducts(products) {
+  if (!Array.isArray(products)) {
+    console.warn('⚠️ setProducts received invalid data:', products);
+    state.products = [];
+    return;
+  }
+
   state.products = products;
-}
 
-export function setOrders(orders) {
-  state.orders = orders;
-}
-
-export function setInventory(items) {
-  state.inventory = items;
+  console.log('📦 Products updated:', products);
 }

@@ -1,0 +1,20 @@
+.product-card {
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 10px;
+  background: white;
+}
+
+.product-name {
+  font-weight: bold;
+}
+
+.btn-add {
+  margin-top: 10px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}

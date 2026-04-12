@@ -1,16 +1,32 @@
 import { API_BASE_URL } from './config.js';
+import { getAuthToken } from './state.js';
 
 async function request(path, options = {}) {
+  const token = getAuthToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     ...options,
   });
 
   const text = await response.text();
-  const data = text ? JSON.parse(text) : null;
+  let data = null;
+
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch (parseError) {
+      console.warn('Không parse JSON response:', parseError, text);
+    }
+  }
 
   if (!response.ok) {
-    throw new Error(data?.message || response.statusText || 'Lỗi khi gọi API');
+    const message = data?.message || data?.error || response.statusText || 'Lỗi khi gọi API';
+    throw new Error(message);
   }
 
   return data;
@@ -23,54 +39,10 @@ export function login(credentials) {
   });
 }
 
-export function register(payload) {
-  return request('/auth/register', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
 export function getProducts() {
   return request('/products');
 }
 
 export function getProductById(id) {
   return request(`/products/${id}`);
-}
-
-export function createProduct(payload) {
-  return request('/products', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
-export function getOrders() {
-  return request('/orders');
-}
-
-export function getOrderById(id) {
-  return request(`/orders/${id}`);
-}
-
-export function createOrder(payload) {
-  return request('/orders', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
-export function getInventory() {
-  return request('/inventory');
-}
-
-export function getInventoryItem(id) {
-  return request(`/inventory/${id}`);
-}
-
-export function createInventory(payload) {
-  return request('/inventory', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
 }
