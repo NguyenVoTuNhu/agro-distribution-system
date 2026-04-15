@@ -20,32 +20,23 @@ const productService = {
 
     return productRepository.create(payload);
   },
+    /* ================== GET BY CATEGORY ================== */
+  async getByCategory(categoryId) {
+    if (!categoryId || isNaN(categoryId)) {
+      throw new Error('Category ID không hợp lệ');
+    }
 
-  // 🔥 DASHBOARD (CÁI BẠN CẦN)
-  async getDashboard() {
-    const products = await productRepository.findAll();
+    return await productRepository.findByCategoryId(categoryId);
+  },
 
-    // 🔥 khuyến mãi (tạm: lấy 3 sp đầu)
-    const promotions = products.slice(0, 3);
+  /* ================== GET GROUP BY CATEGORY ================== */
+  async getAllGroupByCategory() {
+    return await productRepository.findAllGroupByCategory();
+  },
 
-    // 📦 sắp hết hàng
-    const lowStock = products.filter(p => p.quantity < 10);
-
-    // 📂 group theo category
-    const categories = {};
-    products.forEach(p => {
-      const cat = p.category || 'Khác';
-      if (!categories[cat]) categories[cat] = [];
-      categories[cat].push(p);
-    });
-
-    return {
-      promotions,
-      lowStock,
-      categories,
-      total: products.length
-    };
+  async getCategoriesWithProducts() {
+    return await productRepository.getCategoriesWithProducts();
   }
-};
+}
 
 module.exports = productService;

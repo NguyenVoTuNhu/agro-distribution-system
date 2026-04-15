@@ -1,96 +1,145 @@
-import state from '../../../state.js';
 import '../css/index.css';
+import '../css/header.css';
+import '../css/footer.css';
+import '../css/productCard.css';
 import '../css/productSearch.css';
 
-import { renderProductList, attachProductListActions } from '../services/productList.js';
-import { filterProducts } from '../services/productSearch.js';
-import { renderFooter } from '../src/components/footer.js';
+
+import renderHeader from '../components/header.js';
+import renderFooter from '../components/footer.js';
+import renderProductCard from '../components/productCard.js';
+import { getCategoriesWithProducts } from '../services/productService.js';
 
 export default function renderProductPage() {
   const app = document.getElementById('app');
-  const products = state.products || [];
-
-  // 🔥 giả lập dữ liệu
-  const promotions = products.slice(0, 3); // khuyến mãi
-  const lowStock = products.filter(p => p.quantity < 10); // sắp hết hàng
-
-  // group theo category
-  const categories = {};
-  products.forEach(p => {
-    const cat = p.category || 'Khác';
-    if (!categories[cat]) categories[cat] = [];
-    categories[cat].push(p);
-  });
 
   app.innerHTML = `
-    <div class="container">
+    <div class="product-page">
 
       <!-- HEADER -->
-      <div class="product-header">
-        <div>
-          <h1>Danh sách sản phẩm</h1>
-          <p>${products.length} sản phẩm</p>
-        </div>
+      <div id="header-slot"></div>
 
-        <input id="product-search" placeholder="🔍 Tìm kiếm..." />
-      </div>
+      <main class="product-container">
 
-      <!-- 🔥 KHUYẾN MÃI -->
-      <section>
-        <h2>🔥 Các chương trình khuyến mãi</h2>
-        <div class="product-list">
-          ${renderProductList(promotions)}
-        </div>
-      </section>
+        <section class="product-main">
 
-      <!-- 📦 GỢI Ý NHẬP KHO -->
-      <section>
-        <h2>📦 Gợi ý sản phẩm nhập kho (sắp hết)</h2>
-        <div class="product-list">
-          ${renderProductList(lowStock)}
-        </div>
-      </section>
+          <!-- LOW STOCK -->
+          <section class="section-box low-stock">
+            <h2 class="section-title">Sắp hết hàng</h2>
+            <div id="low-stock-container" class="grid small-grid"></div>
+          </section>
 
-      <!-- 📂 DANH MỤC -->
-      <section>
-        <h2>📂 Sản phẩm theo danh mục</h2>
-        ${Object.keys(categories).map(cat => `
-          <div class="category-block">
-            <h3>${cat}</h3>
-            <div class="product-list">
-              ${renderProductList(categories[cat])}
-            </div>
+          <!-- CATEGORY -->
+          <section class="section-box category">
+            <h2 class="section-title">Danh mục sản phẩm</h2>
+            <div id="category-container"></div>
+          </section>
+
+          <!-- SEARCH RESULT -->
+          <section class="section-box">
+            <h2 class="section-title">Kết quả tìm kiếm</h2>
+            <div id="search-container" class="grid"></div>
+          </section>
+
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="product-sidebar">
+          <div class="sidebar-box">
+            <h3>Gợi ý</h3>
           </div>
-        `).join('')}
-      </section>
-      <div class="app">
+        </aside>
 
-        <main class="main-content">
-          ${content}
-        </main>
+      </main>
 
-        ${renderFooter()}
+      <!-- FOOTER -->
+      <div id="footer-slot"></div>
 
-      </div>
+    </div>
   `;
 
-  // 🔍 SEARCH
-  function update(keyword) {
-    const filtered = filterProducts(products, keyword);
+  renderHeader(document.getElementById('header-slot'));
+  renderFooter(document.getElementById('footer-slot'));
 
-    document.getElementById('product-list').innerHTML =
-      renderProductList(filtered);
+   loadCategories()
+  // loadLowStock();
+  // setupSearch();
+}
 
-    attachProductListActions(handleAction);
+// async function loadCategories() {
+//   const container = document.getElementById('category-container');
+
+//   try {
+//     const res = await getCategoriesWithProducts();
+//     const categories = res.data || [];
+
+//     // ❗ KHÔNG phá layout, chỉ inject vào container
+//     container.innerHTML = categories.map(cat => {
+
+//       return `
+//         <div class="category-block">
+
+//           <!-- giữ style section-box bên ngoài -->
+//           <h3 class="category-subtitle">${cat.name}</h3>
+
+//           <!-- CHỈ THAY GRID → SCROLL ROW -->
+//           <div class="product-row">
+//             ${cat.products.map(renderProductCard).join('')}
+//           </div>
+
+//         </div>
+//       `;
+//     }).join('');
+
+//   } catch (err) {
+//     console.error(err);
+//     container.innerHTML = `<p>Lỗi load dữ liệu</p>`;
+//   }
+// }
+
+async function loadCategories() {
+  const container = document.getElementById('category-container');
+
+  try {
+    const res = await getCategoriesWithProducts();
+
+    console.log("API:", res);
+
+    const categories = Array.isArray(res?.data) ? res.data : [];
+
+    container.innerHTML = categories.map(cat => {
+
+      const products = Array.isArray(cat?.products)
+        ? cat.products
+        : [];
+
+      return `
+        <div class="category-block">
+
+          <h3 class="category-subtitle">
+            ${cat.name || 'Không có tên'}
+          </h3>
+
+          <div class="product-row">
+            ${products.length
+              ? products.map(p => {
+                  try {
+                    return renderProductCard(p);
+                  } catch (e) {
+                    console.error("CARD ERROR:", e, p);
+                    return '';
+                  }
+                }).join('')
+              : '<p>Không có sản phẩm</p>'
+            }
+          </div>
+
+        </div>
+      `;
+    }).join('');
+
+  } catch (err) {
+    console.error("LOAD CATEGORY ERROR:", err);
+    container.innerHTML = `<p>Lỗi load dữ liệu</p>`;
   }
-
-  function handleAction(id) {
-    console.log('👉 Click:', id);
-  }
-
-  document
-    .getElementById('product-search')
-    .addEventListener('input', e => update(e.target.value));
-
-  attachProductListActions(handleAction);
 }

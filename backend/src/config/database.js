@@ -1,7 +1,6 @@
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
-// Tạo connection pool
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'db',
   user: process.env.DB_USER || 'root',
@@ -14,16 +13,25 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
-// Hàm kiểm tra kết nối DB
+// retry connect
 const connectDB = async () => {
-  try {
-    const connection = await pool.getConnection();
-    console.log('✅ Connected to MySQL database');
-    connection.release();
-  } catch (error) {
-    console.error('❌ Database connection failed:', error.message);
-    process.exit(1); // dừng app nếu lỗi DB
+  let retries = 10;
+
+  while (retries) {
+    try {
+      const connection = await pool.getConnection();
+      console.log('✅ Connected to MySQL database');
+      connection.release();
+      return;
+    } catch (error) {
+      console.log('⏳ Waiting for DB...', error.code);
+      retries--;
+      await new Promise(res => setTimeout(res, 5000));
+    }
   }
+
+  console.error('❌ Cannot connect to DB');
+  process.exit(1);
 };
 
 module.exports = {

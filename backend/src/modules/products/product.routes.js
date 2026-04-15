@@ -9,8 +9,11 @@ const productController = require('./product.controller');
 //--------------------------------------------------------------
 
 
-    //Xem trang chủ
-    router.get('/dashboard', productController.getDashboard);
+    // Lọc sản phẩm theo danh mục 
+    router.get('/category/:id', productController.getByCategory);
+
+    //Lấy danh mục sản phẩm
+    router.get('/categories-with-products', productController.getCategoriesWithProducts);
 
     // Xem 
     router.get('/', productController.getAll);
@@ -23,15 +26,6 @@ const productController = require('./product.controller');
 // Người quản lý sản phẩm
 //---------------------------------------------------------------
 
-    // Tạo sản phẩm mới 
-    router.post('/', productController.create);
-    
-    // Tạo sản phẩm mới 
-    router.post('/', productController.create);
-    
-    // Tạo sản phẩm mới 
-    router.post('/', productController.create);
-    
     // Tạo sản phẩm mới 
     router.post('/', productController.create);
 

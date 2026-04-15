@@ -1,6 +1,8 @@
 const productService = require('./product.service');
 
 const productController = {
+
+  /* ================== GET ALL ================== */
   async getAll(req, res, next) {
     try {
       const data = await productService.findAll();
@@ -10,6 +12,7 @@ const productController = {
     }
   },
 
+  /* ================== GET BY ID ================== */
   async getById(req, res, next) {
     try {
       const id = Number(req.params.id);
@@ -25,6 +28,7 @@ const productController = {
     }
   },
 
+  /* ================== CREATE ================== */
   async create(req, res, next) {
     try {
       const created = await productService.create(req.body);
@@ -38,7 +42,40 @@ const productController = {
         message: err.message
       });
     }
-  }
+  },
+
+  /* ================== GET BY CATEGORY ================== */
+  async getByCategory(req, res, next) {
+    try {
+      const categoryId = Number(req.params.id);
+
+      const products = await productService.getByCategory(categoryId);
+
+      res.json({
+        success: true,
+        data: products
+      });
+
+    } catch (err) {
+      next(err);
+    }
+  },
+  
+
+  async getCategoriesWithProducts(req, res, next) {
+      try {
+        const data = await productService.getCategoriesWithProducts();
+
+        res.json({
+          success: true,
+          data
+        });
+      } catch (err) {
+        next(err);
+      }
+    }
+
+
 };
 
 module.exports = productController;

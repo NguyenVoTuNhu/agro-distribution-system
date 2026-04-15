@@ -34,7 +34,8 @@ const authService = {
         role: user.role_id
       }
     };
-  }
+  },
+  
 };
 
 module.exports = authService;

@@ -1,21 +1,21 @@
-import '../css/productCard.css';
-
-export function renderProductCard(product) {
-  const isLowStock = product.quantity < 10;
-
+export default function renderProductCard(p) {
   return `
-    <div class="product-card ${isLowStock ? 'low-stock' : ''}">
-      
-      ${isLowStock ? '<span class="badge-low">⚠ Sắp hết</span>' : ''}
+    <div class="product-card">
 
-      <div class="product-name">${product.name}</div>
-      <div class="product-meta">💰 ${product.price}</div>
-      <div class="product-meta">📦 ${product.quantity}</div>
-      <div class="product-meta">📂 ${product.category || 'N/A'}</div>
+      <div class="product-image">
+        <img src="https://via.placeholder.com/150" alt="${p.name}" />
+      </div>
 
-      <a href="#/products/${product.id}" class="btn-detail">
-        👁 Xem chi tiết
-      </a>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-meta">💰 ${p.price.toLocaleString()} đ</div>
+        <div class="product-meta">📦 ${p.quantity}</div>
+        <div class="product-meta">📂 ${p.category}</div>
+        <div class="product-meta">📌 ${p.status}</div>
+      </div>
+
+      <button class="buy-btn">Mua ngay</button>
+
     </div>
   `;
 }
