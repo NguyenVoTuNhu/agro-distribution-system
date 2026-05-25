@@ -1,0 +1,276 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+body {
+    background: #f4f7ef;
+    color: #222;
+}
+
+.create-user-page {
+    margin-left: 280px;
+    padding: 30px;
+    min-height: 100vh;
+    background: #f4f7ef;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #2f8f2f;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.form-card {
+    width: 100%;
+    max-width: 720px;
+
+    background: white;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.card-header {
+    padding: 22px 26px;
+
+    background: #f7faf4;
+
+    border-bottom: 1px solid #e8eee5;
+}
+
+.card-header h3 {
+    font-size: 18px;
+    color: #2f8f2f;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.create-form {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #444;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 8px;
+
+    color: #888;
+    font-size: 12px;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #dfe5da;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background: white;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2f8f2f;
+
+    box-shadow: 0 0 0 3px rgba(47, 143, 47, 0.08);
+}
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid #eef2ea;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    border: none;
+
+    padding: 13px 22px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PRIMARY */
+
+.btn-primary {
+    background: #2f8f2f;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #256f25;
+}
+
+/* SECONDARY */
+
+.btn-secondary {
+    background: #eef3e7;
+    color: #444;
+}
+
+.btn-secondary:hover {
+    background: #dfe9d7;
+}
+
+/* =========================================================
+   ALERT
+========================================================= */
+
+#alertContainer {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+/* SUCCESS */
+
+.alert-success {
+    background: #dff5e1;
+    color: #2f8f2f;
+    border: 1px solid #b8e2bc;
+}
+
+/* ERROR */
+
+.alert-danger {
+    background: #ffe4e4;
+    color: #d93c3c;
+    border: 1px solid #ffcaca;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    .create-user-page {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        max-width: 100%;
+        border-radius: 18px;
+    }
+
+    .card-header {
+        padding: 18px 20px;
+    }
+
+    .create-form {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

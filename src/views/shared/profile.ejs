@@ -1,0 +1,134 @@
+<div class="profile-page">
+<!-- Hiển thị thông tin mà js lấym -->
+<!-- <pre>
+<%=// JSON.stringify(user, null, 2) %>
+</pre> -->
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <h1>Thông tin tài khoản</h1>
+
+        <p>
+            Quản lý hồ sơ và thông tin cá nhân của bạn
+            trong hệ sinh thái AgroShop.
+        </p>
+
+    </div>
+
+    <!-- PROFILE CONTENT -->
+    <div class="profile-wrapper">
+
+        <!-- LEFT CARD -->
+        <div class="profile-sidebar">
+
+            <div class="profile-avatar-box">
+
+                <img
+                    src="/uploads/avatar/<%= user.avatar_url || 'default-avatar.png' %>"
+                    alt="Ảnh đại diện"
+                    class="profile-avatar"
+                >
+
+                <h2>
+                    <%= user.full_name || 'Người dùng chưa xác định' %>
+                </h2>
+
+                <span class="role-text">
+                    <%= user.role_name %>
+                </span>
+
+            </div>
+
+            <div class="sidebar-info">
+
+                <div class="info-row">
+                    <i class="fa-regular fa-id-badge"></i>
+                    <span>
+                        Mã:
+                        AS-<%= String(user.id).padStart(4, '0') %>
+                    </span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fa-regular fa-calendar"></i>
+                        <span>
+                            Ngày tham gia:
+                            <%= user.created_at
+                                ? new Date(user.created_at).toLocaleDateString('vi-VN')
+                                : '---'
+                            %>
+                        </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="profile-content">
+
+            <div class="content-header">
+
+                <div class="title-box">
+                    <i class="fa-regular fa-user"></i>
+                    <h2>Thông tin cá nhân</h2>
+                </div>
+
+            </div>
+
+            <!-- GRID -->
+            <div class="profile-grid">
+
+                <div class="input-group">
+                    <label>Họ và tên</label>
+                    <div class="fake-input"><%= user.full_name || '---' %></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Số điện thoại</label>
+                    <div class="fake-input"><%= user.phone_number || '---' %></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <div class="fake-input"><%= user.email || '---' %></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Giới tính</label>
+                    <div class="fake-input"><%= user.gender || '---' %></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Ngày sinh</label>
+                    <div class="fake-input">
+                        <%= user.date_of_birth
+                            ? new Date(user.date_of_birth).toLocaleDateString()
+                            : '---'
+                        %>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Vai trò</label>
+                    <div class="fake-input role-box"><%= user.role_name %></div>
+                </div>
+
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="input-group address-group">
+
+                <label>Địa chỉ</label>
+
+                <div class="fake-input textarea">
+                    <%= user.address || '---' %>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

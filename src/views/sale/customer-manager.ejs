@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title || 'Quản lý khách hàng' %></title>
+
+    <link rel="stylesheet" href="/css/pages/sale/customer-manager.css">
+    <link rel="stylesheet" href="/css/pages/sale/sale-sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <%- include('./sale-sidebar') %>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Quản lý khách hàng</h2>
+                <p>Danh sách khách hàng và công nợ</p>
+            </div>
+
+            <button id="openCreateModal" class="create-btn">
+                <i class="fa-solid fa-plus"></i>
+                Tạo khách hàng
+            </button>
+
+        </header>
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Tổng khách hàng</span>
+                <h3 id="totalCustomers">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Tổng công nợ</span>
+                <h3 id="totalDebt">0đ</h3>
+            </div>
+
+        </section>
+
+        <!-- SEARCH -->
+        <section class="toolbar">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Tìm khách hàng..."
+                >
+            </div>
+
+        </section>
+
+        <!-- TABLE -->
+        <section class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Mã KH</th>
+                        <th>Mã số thuế</th>
+                        <th>Công ty</th>
+                        <th>Địa chỉ</th>
+                        <th>Email</th>
+                        <th>Công nợ</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerTableBody">
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Đang tải dữ liệu...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL -->
+<!-- MODAL CREATE CUSTOMER -->
+<div class="modal" id="createModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>Tạo tài khoản khách hàng</h3>
+
+            <button type="button" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="createCustomerForm">
+
+            <!-- ================= USER INFO ================= -->
+            <div class="form-section">
+                <h4>Thông tin đăng nhập</h4>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <!-- ================= PROFILE INFO ================= -->
+            <div class="form-section">
+                <h4>Thông tin người đại diện</h4>
+
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" id="fullName" name="full_name">
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" id="phoneNumber" name="phone_number">
+                </div>
+
+                <div class="form-group">
+                    <label>Giới tính</label>
+                    <select id="gender" name="gender">
+                        <option value="hidden">Không hiển thị</option>
+                        <option value="male">Nam</option>
+                        <option value="female">Nữ</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ngày sinh</label>
+                    <input type="date" id="dob" name="date_of_birth">
+                </div>
+            </div>
+
+            <!-- ================= CUSTOMER INFO ================= -->
+            <div class="form-section">
+                <h4>Thông tin công ty</h4>
+
+                <div class="form-group">
+                    <label>Tên công ty *</label>
+                    <input type="text" id="companyName" name="company_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mã số thuế</label>
+                    <input type="text" id="taxCode" name="tax_code">
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" id="address" name="address">
+                </div>
+
+                <div class="form-group">
+                    <label>Hạn mức tín dụng</label>
+                    <input type="number" id="creditLimit" name="credit_limit" value="10000000">
+                </div>
+            </div>
+
+            <!-- ================= ACTION ================= -->
+            <button type="submit" class="submit-btn">
+                Tạo khách hàng
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/js/pages/sale/customer-manager.js"></script>
+
+</body>
+</html>

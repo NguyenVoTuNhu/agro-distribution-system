@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+
+  <link rel="stylesheet" href="/css/pages/product-manager/product-manager-sidebar.css">
+  <link rel="stylesheet" href="/css/pages/product-manager/products.css">
+
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
+</head>
+
+<body>
+
+<div class="pm-layout">
+
+  <%- include('./product-manager-sidebar', { activeMenu }) %>
+
+  <main class="pm-main">
+
+    <div class="page-header">
+      <div>
+        <h1>Quản lý sản phẩm</h1>
+        <p>CRUD sản phẩm, quản lý giá bán và danh mục sản phẩm.</p>
+      </div>
+
+      <button id="openCreateModalBtn" class="btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Thêm sản phẩm
+      </button>
+    </div>
+
+    <!-- FILTER -->
+    <section class="filter-card">
+
+      <div class="filter-group">
+        <label>Tìm kiếm</label>
+        <input id="searchInput" type="text" placeholder="Tên sản phẩm, SKU, thương hiệu...">
+      </div>
+
+      <div class="filter-group">
+        <label>Danh mục</label>
+        <select id="categoryFilter">
+          <option value="">Tất cả danh mục</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Sắp xếp</label>
+        <select id="sortFilter">
+          <option value="newest">Mới nhất</option>
+          <option value="oldest">Cũ nhất</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
+          <option value="name_asc">Tên A-Z</option>
+          <option value="name_desc">Tên Z-A</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button id="filterBtn" class="btn-secondary">
+          <i class="fa-solid fa-filter"></i>
+          Lọc
+        </button>
+
+        <button id="resetFilterBtn" class="btn-light">
+          <i class="fa-solid fa-rotate-left"></i>
+          Reset
+        </button>
+      </div>
+
+    </section>
+
+    <!-- TABLE -->
+    <section class="table-card">
+
+      <div class="table-header">
+        <h2>Danh sách sản phẩm</h2>
+        <p id="tableSummary">Đang tải dữ liệu...</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Sản phẩm</th>
+              <th>Danh mục</th>
+              <th>Đơn vị</th>
+              <th>Giá bán</th>
+              <th>Trạng thái</th>
+              <!-- <th>Hiển thị</th> -->
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+
+          <tbody id="productTableBody">
+            <tr>
+              <td colspan="7" class="empty-cell">Đang tải sản phẩm...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button id="prevPageBtn" class="btn-light">Trước</button>
+        <span id="pageInfo">Trang 1</span>
+        <button id="nextPageBtn" class="btn-light">Sau</button>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- CREATE / EDIT MODAL -->
+<div id="productModal" class="modal-overlay hidden">
+
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">Thêm sản phẩm</h2>
+
+      <button id="closeModalBtn" class="modal-close" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="productForm">
+
+      <input type="hidden" id="ProductID" name="ProductID">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Tên sản phẩm <span>*</span></label>
+          <input id="ProductName" name="ProductName" type="text" placeholder="Nhập tên sản phẩm">
+          <small id="errorProductName" class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Giá bán <span>*</span></label>
+          <input id="Price" name="Price" type="number" min="0" placeholder="Ví dụ: 145000">
+          <small id="errorPrice" class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Danh mục <span>*</span></label>
+          <select id="CategoryID" name="CategoryID">
+            <option value="">-- Chọn danh mục --</option>
+          </select>
+          <small id="errorCategoryID" class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Đơn vị tính <span>*</span></label>
+          <select id="UnitID" name="UnitID">
+            <option value="">-- Chọn đơn vị --</option>
+          </select>
+          <small id="errorUnitID" class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Trạng thái <span>*</span></label>
+          <select id="StatusID" name="StatusID">
+            <option value="">-- Chọn trạng thái --</option>
+          </select>
+          <small id="errorStatusID" class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Hiển thị ở website</label>
+          <select id="IsActive" name="IsActive">
+            <option value="1">Hiển thị</option>
+            <option value="0">Tạm ẩn</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Thương hiệu</label>
+          <input id="Brand" name="Brand" type="text" placeholder="Ví dụ: AgriCare">
+        </div>
+
+        <div class="form-group">
+          <label>Xuất xứ</label>
+          <input id="OriginCountry" name="OriginCountry" type="text" placeholder="Ví dụ: Việt Nam">
+        </div>
+
+        <div class="form-group">
+          <label>Khối lượng</label>
+          <input id="Weight" name="Weight" type="number" min="0" step="0.01" placeholder="Ví dụ: 0.5">
+        </div>
+
+      </div>
+
+      <div class="form-group full">
+        <label>Mô tả</label>
+        <textarea id="Description" name="Description" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+      </div>
+
+      <div class="form-group full">
+        <label>Thành phần / hàm lượng kỹ thuật</label>
+        <textarea id="TechnicalContent" name="TechnicalContent" rows="3"></textarea>
+      </div>
+
+      <div class="form-group full">
+        <label>Hướng dẫn sử dụng</label>
+        <textarea id="UsageInstructions" name="UsageInstructions" rows="3"></textarea>
+      </div>
+
+      <!-- PESTICIDE EXTRA DATA -->
+      <div class="form-group full">
+        <label class="checkbox-label">
+          <input type="checkbox" id="isPesticideProduct">
+          Sản phẩm này là thuốc BVTV
+        </label>
+      </div>
+
+      <div id="pesticideSection" class="pesticide-section hidden">
+
+        <div class="section-title">
+          <h3>Thông tin thuốc BVTV</h3>
+          <p>Phần này chỉ áp dụng khi sản phẩm là thuốc bảo vệ thực vật.</p>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Tên thuốc</label>
+            <input id="PesticideName" type="text" placeholder="Ví dụ: NeemCare 300EC">
+          </div>
+
+          <div class="form-group">
+            <label>Liều lượng</label>
+            <input id="Dosage" type="text" placeholder="Ví dụ: 15-25ml/bình 16 lít">
+          </div>
+
+          <div class="form-group">
+            <label>Cách dùng</label>
+            <input id="Method" type="text" placeholder="Ví dụ: Pha nước và phun đều hai mặt lá">
+          </div>
+
+          <div class="form-group">
+            <label>Thời điểm dùng</label>
+            <input id="Time" type="text" placeholder="Ví dụ: Sáng sớm hoặc chiều mát">
+          </div>
+
+          <div class="form-group">
+            <label>Thời gian cách ly</label>
+            <input id="HarvestInterval" type="text" placeholder="Ví dụ: 7 ngày">
+          </div>
+
+          <div class="form-group">
+            <label>Mức độc</label>
+            <select id="ToxicID">
+              <option value="">-- Chọn mức độc --</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-group full">
+          <label>Cây trồng áp dụng</label>
+          <select id="CropIDs" multiple></select>
+          <small class="hint-text">Giữ Ctrl để chọn nhiều cây trồng.</small>
+        </div>
+
+        <div class="form-group full">
+          <label>Sâu bệnh / đối tượng gây hại</label>
+          <select id="PestIDs" multiple></select>
+          <small class="hint-text">Giữ Ctrl để chọn nhiều sâu bệnh.</small>
+        </div>
+
+        <div class="form-group full">
+          <label>Cảnh báo an toàn</label>
+          <textarea id="SafetyWarning" rows="3" placeholder="Ví dụ: Mang găng tay, khẩu trang khi sử dụng."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label>Biện pháp phòng ngừa</label>
+          <textarea id="Precaution" rows="3" placeholder="Ví dụ: Không ăn uống khi pha thuốc. Rửa tay sau khi sử dụng."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label>Mô tả thuốc BVTV</label>
+          <textarea id="PesticideDescription" rows="3" placeholder="Nhập mô tả riêng cho thuốc BVTV"></textarea>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelModalBtn" type="button" class="btn-light">Hủy</button>
+        <button type="submit" class="btn-primary">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Lưu
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script src="/js/pages/product-manager/products.js"></script>
+
+</body>
+</html>

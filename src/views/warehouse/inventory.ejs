@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý kho</title>
+
+  <!-- PAGE CSS -->
+  <link rel="stylesheet" href="/css/pages/warehouse/inventory.css">
+
+  <!-- SIDEBAR CSS -->
+  <link rel="stylesheet" href="/css/pages/warehouse/warehouse-sidebar.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <%- include('./warehouse-sidebar') %>
+
+  <!-- ✅ WRAP ĐÚNG CLASS THEO CSS -->
+  <div class="warehouse-layout">
+
+    <div class="warehouse-product-page">
+
+      <!-- HEADER -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Quản lý tồn kho</h1>
+          <p>Danh sách sản phẩm trong kho</p>
+        </div>
+      </div>
+      <!-- BỘ LỌC VÀ TÌM KIẾM MỚI THÊM -->
+      <div class="inventory-toolbar" style="display: flex; gap: 15px; margin-bottom: 20px; align-items: center;">
+        
+        <!-- Ô Tìm kiếm nhanh -->
+        <div class="search-box" style="position: relative; flex: 1; max-width: 400px;">
+          <input type="text" id="inventorySearchInput" placeholder="Tìm theo tên hoặc mã sản phẩm..." 
+                style="width: 100%; padding: 10px 12px 10px 35px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;">
+          <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #888;"></i>
+        </div>
+
+        <!-- BỘ LỌC DANH MỤC SẢN PHẨM (CẬP NHẬT THEO CATEGORY_ID) -->
+        <div class="filter-box">
+          <select id="inventoryCategoryFilter" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #fff; cursor: pointer;">
+            <option value="all">-- Tất cả danh mục --</option>
+            <option value="1">Phân bón</option>
+            <option value="2">Thuốc bảo vệ thực vật</option>
+            <option value="3">Hạt giống</option>
+            <option value="4">Dụng cụ nông nghiệp</option>
+          </select>
+        </div>
+
+        <!-- Bộ lọc trạng thái kho -->
+        <div class="filter-box">
+          <select id="inventoryStatusFilter" style="padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #fff; cursor: pointer;">
+            <option value="all">-- Tất cả trạng thái --</option>
+            <option value="Bình thường">Bình thường</option>
+            <option value="Sắp hết">Sắp hết</option>
+            <option value="Hết hàng">Hết hàng</option>
+          </select>
+        </div>
+        
+      </div>
+      <!-- TABLE CARD -->
+      <div class="table-card">
+
+        <div class="table-header">
+          <h2><i class="fa-solid fa-box"></i> Tồn kho</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="product-table">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">#</th>
+                    <th class="sortable" data-sort="name">Tên sản phẩm <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th class="sortable" data-sort="rack">Kệ <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th class="sortable" data-sort="quantity">Tồn kho <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th class="sortable" data-sort="allocated">Đang giữ <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th class="sortable" data-sort="min">Tối thiểu <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th class="sortable" data-sort="status">Trạng thái <i class="fa-solid fa-sort sort-icon"></i></th>
+                </tr>
+            </thead>
+
+            <tbody id="inventoryTableBody">
+              <!-- JS render -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- ================= MODAL ================= -->
+  <div id="lotModal" class="modal-overlay">
+    <div class="modal-container">
+
+      <div class="modal-header">
+        <h2>Chi tiết lô hàng</h2>
+
+        <!-- ✅ FIX: bỏ onclick, thêm id -->
+        <button id="closeModalBtn" class="close-modal-btn">✕</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Batch</th>
+              <th>Hạn</th>
+              <th>Kệ</th>
+              <th>Số lượng</th>
+              <th>Đang giữ</th>
+            </tr>
+          </thead>
+
+          <tbody id="lotTableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="/js/pages/warehouse/inventory.js"></script>
+
+</body>
+</html>

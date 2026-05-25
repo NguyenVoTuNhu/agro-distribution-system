@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Warehouse Dashboard</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="/css/pages/warehouse/warehouse-sidebar.css">
+
+    <!-- DASHBOARD CSS -->
+    <link rel="stylesheet" href="/css//pages/warehouse/dashboard.css">
+</head>
+
+<body>
+
+<%
+/* =========================================================
+   SAFE FALLBACK DATA FOR WAREHOUSE DASHBOARD
+========================================================= */
+console.log("=== DỮ LIỆU THỰC TẾ VIEW NHẬN ĐƯỢC ===");
+console.log("stats:", typeof stats !== 'undefined' ? stats : 'Bị undefined rồi!');
+console.log("orders:", typeof orders !== 'undefined' ? orders : 'Bị undefined rồi!');
+
+const safeStats = typeof stats !== 'undefined' ? stats : {
+    totalProducts: 0,
+    expiringSoonCount: 0,
+    shippingOrdersCount: 0,
+    pendingReceiptsCount: 0
+};
+
+const safeOrders = typeof orders !== 'undefined' ? orders : [];
+%>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <%- include('./warehouse-sidebar') %>
+
+    <!-- MAIN -->
+    <main class="warehouse-dashboard">
+
+        <!-- TOPBAR -->
+        <div class="dashboard-topbar">
+
+            <!-- <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    placeholder="Tìm kiếm theo mã sản phẩm hoặc tên..."
+                >
+            </div> -->
+
+            <div class="topbar-right">
+
+                <div class="weather-box">
+                    <h4>Kho Miền Nam #1</h4>
+                    <p>Trạng thái: <span>Đang hoạt động</span></p>
+                </div>
+
+                <!-- <button class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button> -->
+
+            </div>
+
+        </div>
+
+        <!-- STATS REALTIME -->
+        <div class="stats-grid">
+            <!-- 1. Tổng sản phẩm -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Tổng sản phẩm</p>
+                    <h2><%= safeStats.totalProducts %></h2> 
+                </div>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+            </div>
+
+            <!-- 2. Hàng sắp hết hạn -->
+            <div class="stat-card danger">
+                <div class="stat-info">
+                    <p>Hàng sắp hết hạn</p>
+                    <h2><%= safeStats.expiringSoonCount %></h2>
+                </div>
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+
+            <!-- 3. Đơn chờ vận chuyển -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Đơn chờ vận chuyển</p>
+                    <h2><%= safeStats.shippingOrdersCount %></h2>
+                </div>
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+            </div>
+
+            <!-- 4. Phiếu nhập đang xử lý -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Phiếu nhập đang xử lý</p>
+                    <h2><%= safeStats.pendingReceiptsCount %></h2>
+                </div>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="dashboard-content-grid">
+
+            <!-- LEFT -->
+            <div class="left-content">
+                <!-- TABLE -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            Lịch sử xuất nhập kho gần đây
+                        </h3>
+                        <a href="#">Xem tất cả</a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <!-- giữ nguyên -->
+                    </div>
+                </div>
+
+                <!-- BOTTOM -->
+                <div class="bottom-grid">
+                    <!-- giữ nguyên -->
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="right-content">
+                <div class="dashboard-card shipping-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-truck"></i>
+                            Điều phối giao hàng
+                        </h3>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+
+                    <!-- ===== SHIPPING LIST ===== -->
+                    <div class="shipping-list">
+
+                        <% if (safeOrders && safeOrders.length > 0) { %>
+                            <% safeOrders.forEach(order => { %>
+
+                                <div class="shipping-item" data-id="<%= order.order_id %>">
+
+                                    <p class="order-id">
+                                        #ORD-<%= order.order_id %>
+                                    </p>
+
+                                    <h4><%= order.company_name %></h4>
+
+                                    <p class="shipping-time">
+                                        <%= new Date(order.created_at).toLocaleString() %>
+                                    </p>
+
+                                    <!-- BUTTON XÁC NHẬN -->
+                                    <button class="confirm-btn" data-id="<%= order.order_id %>">
+                                        Xác nhận xuất kho
+                                    </button>
+
+                                    <!-- 🔥 DETAIL HIỂN THỊ NGAY DƯỚI ITEM -->
+                                    <div class="order-detail" id="order-detail-<%= order.order_id %>" style="display:none; margin-top:10px; padding:10px; border:1px solid #eee; border-radius:8px;">
+                                        <h3>Chi tiết đơn hàng</h3>
+                                        <p>Mã đơn: <span class="d-order-id"></span></p>
+                                        <p>Khách hàng: <span class="d-customer"></span></p>
+                                        <p>Địa chỉ: <span class="d-address"></span></p>
+                                        <p>Trạng thái: <span class="d-status"></span></p>
+
+                                        <table style="width:100%; margin-top:10px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sản phẩm</th>
+                                                    <th>Số lượng</th>
+                                                    <th>Giá</th>
+                                                    <th>Tổng</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="d-items"></tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+                        <% } else { %>
+                            <p style="padding: 10px; color: #888;">
+                                Không có đơn hàng chờ xử lý
+                            </p>
+                        <% } %>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JS -->
+<script src="/js/pages/warehouse/dashboard.js"></script>
+<!-- nếu file này lỗi 404 thì xóa -->
+<!-- <script src="/js/pages/warehouse/warehouse-sidebar.js"></script> -->
+
+</body>
+</html>

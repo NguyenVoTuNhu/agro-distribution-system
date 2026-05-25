@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f7f6;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #2e7d32;
+  color: white;
+}
+
+.back {
+  color: white;
+  text-decoration: none;
+}
+
+/* PRODUCT */
+.container {
+  padding: 30px;
+}
+
+.product-detail {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  display: flex;
+  gap: 30px;
+}
+
+.product-detail img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.info h1 {
+  margin: 0;
+}
+
+.price {
+  color: #2e7d32;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.desc {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* CHATBOX */
+.ai-chat-box {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 280px;
+  height: 360px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-header {
+  background: #2e7d32;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ai-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.msg {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.bot {
+  background: #f1f1f1;
+}
+
+.user {
+  background: #dcedc8;
+  text-align: right;
+}
+
+.ai-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.ai-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+}
+
+.ai-input button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px;
+}
+
+/* OPEN BUTTON */
+.open-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}

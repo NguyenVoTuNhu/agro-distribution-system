@@ -1,0 +1,108 @@
+    <%- include('./admin-sidebar') %>
+<div class="create-user-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Tạo tài khoản mới</h1>
+    <p>Điền thông tin để tạo một tài khoản người dùng mới</p>
+  </div>
+
+  <!-- ALERT -->
+  <div id="alertContainer"></div>
+
+  <!-- FORM CARD -->
+  <div class="form-card">
+
+    <div class="card-header">
+      <h3>Thông tin tài khoản</h3>
+    </div>
+
+    <form id="createUserForm" class="create-form">
+
+      <div class="form-group">
+        <label>Email *</label>
+        <input
+          type="email"
+          id="email"
+          required
+          placeholder="Nhập email..."
+        />
+        <small>Email sẽ được sử dụng để đăng nhập</small>
+      </div>
+
+      <div class="form-group">
+        <label>Tên đầy đủ</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Nhập tên đầy đủ..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Số điện thoại</label>
+        <input
+          type="tel"
+          id="phoneNumber"
+          placeholder="Nhập số điện thoại..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Giới tính</label>
+
+        <select id="gender">
+          <option value="hidden">Chưa xác định</option>
+          <option value="male">Nam</option>
+          <option value="female">Nữ</option>
+          <option value="other">Khác</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Địa chỉ</label>
+        <input
+          type="text"
+          id="address"
+          placeholder="Nhập địa chỉ..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Ngày sinh</label>
+        <input type="date" id="dateOfBirth" />
+      </div>
+
+      <div class="form-group">
+        <label>Vai trò *</label>
+
+        <select id="roleId" required>
+          <option value="">-- Chọn vai trò --</option>
+          <!-- <option value="1">Quản trị viên</option> -->
+          <option value="2">Nhân viên bán hàng</option>
+          <option value="3">Khách hàng</option>
+          <option value="4">Nhân viên kho</option>
+          <option value="5">Quản lý</option>
+          <option value="6">Nhân viên quản lý sản phẩm</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <a href="/admin/dashboard" class="btn btn-secondary">
+          ← Quay lại
+        </a>
+
+        <button type="submit" class="btn btn-primary">
+          Tạo tài khoản
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<link rel="stylesheet" href="/css/pages/admin/create-user.css">
+<link rel="stylesheet" href="/css/pages/admin/admin-sidebar.css">
+<script src="/js/pages/admin/create-user.js"></script>

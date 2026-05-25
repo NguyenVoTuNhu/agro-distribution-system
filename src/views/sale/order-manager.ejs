@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title || 'Quản lý đơn hàng' %></title>
+
+    <link rel="stylesheet" href="/css/pages/sale/order-manager.css">
+    <link rel="stylesheet" href="/css/pages/sale/sale-sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <%- include('./sale-sidebar') %>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Quản lý Đơn hàng</h1>
+                <p>Hệ thống theo dõi và xử lý đơn hàng</p>
+            </div>
+
+            <button id="openCreateOrder" class="primary-btn">
+                <i class="fa-solid fa-cart-plus"></i>
+                Tạo đơn hàng mới
+            </button>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="card card--green stat-card" data-filter="PENDING">
+                <h3>Chờ xử lý</h3>
+                <p><%= orders.filter(o => o.status === 'PENDING').length %> Đơn</p>
+            </div>
+
+
+            <div class="card card--blue stat-card" data-filter="SHIPPED">
+                <h3>Đã vận chuyển</h3>
+                <p><%= orders.filter(o => o.status === 'SHIPPED').length %> Đơn</p>
+            </div>
+
+            <div class="card card--purple stat-card" data-filter="COMPLETED">
+                <h3>Hoàn tất</h3>
+                <p><%= orders.filter(o => o.status === 'COMPLETED').length %> Đơn</p>
+            </div>
+
+            <div class="card card--red stat-card" data-filter="CANCELLED">
+                <h3>Huỷ</h3>
+                <p><%= orders.filter(o => o.status === 'CANCELLED').length %> Đơn</p>
+            </div>
+
+            <div class="card card--dark stat-card" data-filter="ALL">
+                <h3>Doanh thu</h3>
+                <p>
+                    <%= orders.reduce((sum, o) => sum + Number(o.total_amount), 0).toLocaleString('vi-VN') %> đ
+                </p>
+            </div>
+
+        </section>
+
+        <section class="filter-bar" style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; align-items: flex-end; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            
+            <div class="filter-group" style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 0.85rem; font-weight: bold; color: #555;">Từ ngày / Lọc đơn ngày</label>
+                <input type="date" id="filterStartDate" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
+            </div>
+
+            <div class="filter-group" style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 0.85rem; font-weight: bold; color: #555;">Đến ngày (Để trống nếu lọc 1 ngày)</label>
+                <input type="date" id="filterEndDate" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
+            </div>
+
+            <div class="filter-group" style="display: flex; flex-direction: column; gap: 5px; flex: 1; max-width: 280px;">
+                <label style="font-size: 0.85rem; font-weight: bold; color: #555;">Tìm kiếm khách hàng</label>
+                <input type="text" id="filterCustomerInput" list="customerDataList" placeholder="Gõ để tìm tên khách hàng..." style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
+                
+                <datalist id="customerDataList">
+                    <% 
+                        const uniqueCustomers = [];
+                        orders.forEach(o => {
+                            if(!uniqueCustomers.includes(o.customer_name)) {
+                                uniqueCustomers.push(o.customer_name);
+                            }
+                        });
+                        uniqueCustomers.sort().forEach(customer => { 
+                    %>
+                        <option value="<%= customer %>"></option>
+                    <% }) %>
+                </datalist>
+            </div>
+
+            <button type="button" id="btnClearFilters" style="background: #f0f0f0; border: 1px solid #ccc; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: 0.2s;">
+                <i class="fa-solid fa-rotate-left"></i> Xoá bộ lọc
+            </button>
+        </section>
+
+        <section class="table-box">
+
+            <table id="orderTable">
+
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Người tạo</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th class="action-column">Hành động</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderTableBody">
+                    <% orders.forEach(order => { %>
+                        <tr class="order-row" data-id="<%= order.order_id %>" data-status="<%= order.status %>">
+
+                            <td>#<%= order.order_id %></td>
+
+                            <td><%= order.customer_name %></td>
+
+                            <td><%= order.created_by_email %></td>
+
+                            <td>
+                                <%= new Date(order.created_at).toLocaleDateString('vi-VN') %>
+                            </td>
+
+                            <td>
+                                <%= Number(order.total_amount).toLocaleString('vi-VN') %> đ
+                            </td>
+
+                            <td>
+                                <span class="badge badge--<%= order.status.toLowerCase() %>">
+                                    <%= order.status %>
+                                </span>
+                            </td>
+
+                            <td class="action-cell">
+                                <% if (order.status === 'PENDING') { %>
+                                    <button class="cancel-order-btn" data-id="<%= order.order_id %>" style="background: #ff4d4f; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">
+                                        <i class="fa-solid fa-ban"></i> Hủy
+                                    </button>
+                                <% } %>
+                            </td>
+
+                        </tr>
+                    <% }) %>
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <div id="orderModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Chi tiết đơn hàng</h2>
+                <div id="orderDetail"></div>
+            </div>
+        </div>
+
+        <div id="createOrderModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Tạo đơn hàng</h2>
+                    <span class="close-create">&times;</span>
+                </div>
+
+                <form id="createOrderForm" class="modal-form">
+
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="font-weight: bold; margin-bottom: 5px; display: block;">Khu vực (Tỉnh / Thành phố)</label>
+                        <select id="regionSelect" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="">-- Tất cả khu vực --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label>Khách hàng</label>
+                        <select id="customerSelect" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="">-- Chọn khách hàng --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Người tạo</label>
+                        <input type="text" class="form-control" value="<%= currentUser ? currentUser.full_name : 'Nhân viên hệ thống' %>" readonly />
+                        <input type="hidden" name="staff_id" value="<%= currentUser ? currentUser.id : '' %>" />
+                    </div>
+
+                    <h3>Chọn sản phẩm</h3>
+                    <div id="productList" class="product-list"></div>
+
+                    <button type="button" id="addProductRow" class="secondary-btn mb-4">
+                        <i class="fa-solid fa-plus"></i> Thêm sản phẩm
+                    </button>
+
+                    <hr class="form-divider" style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Địa chỉ nhận hàng</label>
+                        <input type="text" id="shippingAddressInput" class="form-control" placeholder="Nhập địa chỉ giao hàng" />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Tổng tiền đơn hàng</label>
+                        <input type="text" id="totalAmountDisplay" class="form-control total-highlight" value="0 đ" readonly style="font-weight: bold; color: #2ecc71; background-color: #f9f9f9; font-size: 1.1rem;" />
+                        <input type="hidden" id="totalAmountInput" name="total_amount" value="0" />
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="secondary-btn close-create">Huỷ</button>
+                        <button type="submit" class="primary-btn">Tạo đơn</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="/js/pages/sale/order-manager.js"></script>
+
+</body>
+</html>

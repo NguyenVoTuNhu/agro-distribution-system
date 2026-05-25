@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+
+  <link rel="stylesheet" href="/css/pages/product-manager/product-manager-sidebar.css">
+  <link rel="stylesheet" href="/css/pages/product-manager/dashboard.css">
+
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
+</head>
+
+<body>
+
+<div class="pm-layout">
+
+  <%- include('./product-manager-sidebar') %>
+
+  <main class="pm-main">
+
+    <div class="page-header">
+      <div>
+        <h1>Quản lý sản phẩm</h1>
+        <p>Theo dõi hiệu quả sản phẩm, tồn kho và gợi ý nhập hàng.</p>
+      </div>
+
+      <!-- <a href="/product-manager/products" class="btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Thêm sản phẩm mới
+      </a> -->
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-grid">
+
+      <div class="summary-card">
+        <div class="summary-icon green">
+          <i class="fa-solid fa-box"></i>
+        </div>
+        <span>Tổng sản phẩm</span>
+        <h2 id="totalProducts">0</h2>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon blue">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <span>Đang kinh doanh</span>
+        <h2 id="activeProducts">0</h2>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon red">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <span>Hết hàng</span>
+        <h2 id="outOfStockProducts">0</h2>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon purple">
+          <i class="fa-solid fa-calendar-plus"></i>
+        </div>
+        <span>Sản phẩm mới tháng này</span>
+        <h2 id="newProductsThisMonth">0</h2>
+      </div>
+
+    </section>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="dashboard-grid">
+
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h3>Sản phẩm bán chạy</h3>
+          <p>Top sản phẩm có số lượng bán cao nhất</p>
+        </div>
+        <div id="bestSellingProducts" class="list-box"></div>
+      </div>
+
+      <!-- <div class="dashboard-card">
+        <div class="card-header">
+          <h3>Sản phẩm tồn kho cao</h3>
+          <p>Các sản phẩm có lượng tồn khả dụng cao</p>
+        </div>
+        <div id="highStockProducts" class="list-box"></div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h3>Sản phẩm sắp hết hàng</h3>
+          <p>Các sản phẩm đã chạm mức tồn tối thiểu</p>
+        </div>
+        <div id="lowStockProducts" class="list-box"></div>
+      </div> -->
+
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h3>Gợi ý nhập hàng</h3>
+          <p>Số lượng đề xuất nhập thêm</p>
+        </div>
+        <div id="reorderSuggestions" class="list-box"></div>
+      </div> 
+
+    </section>
+
+  </main>
+
+</div>
+<script src="/js/pages/product-manager/dashboard.js"></script>
+
+</body>
+</html>

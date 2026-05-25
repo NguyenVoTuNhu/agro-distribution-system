@@ -1,0 +1,7 @@
+module.exports = {
+  ADMIN: 'ADMIN',
+  SALE: 'SALE',
+  CUSTOMER: 'CUSTOMER',
+  WAREHOUSE: 'WAREHOUSE_EMPLOYEE',
+  MANAGER: 'MANAGER',
+};

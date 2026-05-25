@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chi tiết sản phẩm</title>
+
+  <link rel="stylesheet" href="/css/pages/customer/product-detail.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">AgroShop</div>
+    <a href="/" class="back">← Quay lại</a>
+  </header>
+
+  <!-- PRODUCT DETAIL -->
+  <main class="container">
+    <div id="productDetail" class="product-detail">
+      <p>Đang tải...</p>
+    </div>
+  </main>
+
+  <!-- AI CHATBOX -->
+  <div class="ai-chat-box" id="aiChatBox">
+
+    <div class="ai-header">
+      🤖 Tư vấn sản phẩm
+      <span id="closeChat">×</span>
+    </div>
+
+    <div class="ai-body" id="chatBody">
+      <div class="msg bot">
+        Xin chào 👋 Bạn cần tư vấn gì về sản phẩm này?
+      </div>
+    </div>
+
+    <div class="ai-input">
+      <input type="text" id="chatInput" placeholder="Hỏi về sản phẩm..." />
+      <button id="sendChat">Gửi</button>
+    </div>
+
+  </div>
+
+  <button id="openChatBtn" class="open-chat">💬</button>
+
+  <script src="/js/pages/customer/product-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        <%= title || 'Sale Dashboard' %>
+    </title>
+    <link rel="stylesheet" href="/css/pages/sale/customer-manager.css">
+    <link rel="stylesheet" href="/css/pages/sale/dashboard.css">
+    >
+    <link rel="stylesheet" href="/css/pages/sale/sale-sidebar.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<%
+/* =========================================================
+   SAFE FALLBACK DATA
+========================================================= */
+
+const safeSummary =
+    typeof summary !== 'undefined'
+        ? summary
+        : {};
+
+const safeLogs =
+    typeof logs !== 'undefined'
+        ? logs
+        : [];
+
+const safeLowStock =
+    typeof lowStock !== 'undefined'
+        ? lowStock
+        : [];
+
+const safeTopProducts =
+    typeof topProducts !== 'undefined'
+        ? topProducts
+        : [];
+%>
+
+<div class="dashboard">
+
+<%- include('./sale-sidebar') %>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h2>
+                Tổng quan doanh thu
+            </h2>
+
+            <p>
+                Chào mừng trở lại,
+                hôm nay là một ngày tuyệt vời
+                cho nông nghiệp bền vững.
+            </p>
+
+        </section>
+
+        <!-- CARDS -->
+        <section class="cards">
+
+            <!-- REVENUE -->
+            <div class="card">
+
+                <div class="card-top">
+
+                    <i class="fa-solid fa-money-bill"></i>
+
+                    <span class="green">
+                        +12.5%
+                    </span>
+
+                </div>
+
+                <h4>
+                    Tổng doanh số
+                </h4>
+
+                <h2 id="totalRevenue">
+
+                    <%= safeSummary.totalRevenue || '0 đ' %>
+
+                </h2>
+
+            </div>
+
+            <!-- CUSTOMERS -->
+            <div class="card">
+
+                <div class="card-top">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <h4>
+                    Khách hàng
+                </h4>
+
+                <h2 id="totalCustomers">
+
+                    <%= safeSummary.totalAgents || 0 %>
+
+                </h2>
+
+            </div>
+
+            <!-- PENDING -->
+            <div class="card">
+
+                <div class="card-top">
+
+                    <i class="fa-regular fa-file-lines"></i>
+
+                    <span class="priority">
+                        Ưu tiên
+                    </span>
+
+                </div>
+
+                <h4>
+                    Đơn hàng chờ xử lý
+                </h4>
+
+                <h2 id="pendingOrders">
+
+                    <%= safeSummary.pendingOrders || 0 %>
+
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- CONTENT -->
+        <section class="content-grid">
+
+            <!-- RECENT ACTIVITY -->
+            <div class="activity-box">
+
+                <div class="section-header">
+
+                    <h3>
+                        Hoạt động gần đây
+                    </h3>
+
+                    <a href="#">
+                        Xem tất cả
+                    </a>
+
+                </div>
+
+                <!-- EMPTY -->
+                <% if (safeLogs.length === 0) { %>
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <h4>
+                                Chưa có hoạt động nào
+                            </h4>
+
+                            <p>
+                                Hệ thống chưa ghi nhận dữ liệu.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+                <!-- DATA -->
+                <% safeLogs.forEach(log => { %>
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+
+                            <i class="fa-solid fa-box"></i>
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <h4>
+
+                                Đơn hàng #
+
+                                <%= log.order_id || '---' %>
+
+                            </h4>
+
+                            <p>
+
+                                <%= log.company_name || 'Khách hàng' %>
+
+                            </p>
+
+                            <small>
+
+                                <%= log.status || 'PENDING' %>
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-side">
+
+                <!-- TOP PRODUCT -->
+                <div class="promo-card">
+
+                    <span>
+                        Bán chạy nhất
+                    </span>
+
+                    <% if (safeTopProducts.length > 0) { %>
+
+                        <h3>
+
+                            <%= safeTopProducts[0].ProductName %>
+
+                        </h3>
+
+                        <p>
+
+                            Đã bán:
+                            <%= safeTopProducts[0].totalSold %>
+
+                            sản phẩm
+
+                        </p>
+
+                    <% } else { %>
+
+                        <h3>
+                            Chưa có dữ liệu
+                        </h3>
+
+                    <% } %>
+
+                    <button>
+                        Chi tiết sản phẩm
+                    </button>
+
+                </div>
+
+                <!-- LOW STOCK -->
+                <div class="stock-box">
+
+                    <h3>
+                        Tình trạng kho
+                    </h3>
+
+                    <% if (safeLowStock.length === 0) { %>
+
+                        <div class="stock-item">
+
+                            <div class="stock-top">
+
+                                <span>
+                                    Không có sản phẩm sắp hết hàng
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    <% } %>
+
+                    <% safeLowStock.forEach(item => { %>
+
+                        <div class="stock-item">
+
+                            <div class="stock-top">
+
+                                <span>
+
+                                    <%= item.ProductName || 'Sản phẩm' %>
+
+                                </span>
+
+                                <strong>
+
+                                    Còn
+                                    <%= item.Quantity || 0 %>
+
+                                </strong>
+
+                            </div>
+
+                            <div class="stock-progress">
+
+                                <div
+                                    class="stock-bar"
+                                    style="
+                                        width:
+                                        30%;
+                                    "
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     PAGE JS
+====================================================== -->
+
+<script src="/js/pages/sale/dashboard.js"></script>
+
+</body>
+
+</html>
